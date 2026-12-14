@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111613">
+  <title>Used Cars ML Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Used Cars ML Lab home">
+        <span class="brand-mark" aria-hidden="true">UC</span>
+        <span>
+          <strong>Used Cars ML Lab</strong>
+          <small>AI 305 · Saudi Arabia dataset</small>
+        </span>
+      </a>
+      <div class="status-chip"><span class="status-dot"></span>Local model online</div>
+    </header>
+
+    <main>
+      <section class="intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">MODEL PLAYGROUND / 01</p>
+          <h1>Read the market<br><em>before you buy.</em></h1>
+          <p class="lede">Enter a few car details and run the trained models directly on your local machine.</p>
+          <div class="model-notes" aria-label="Available predictions">
+            <span><b>01</b> Price regression</span>
+            <span><b>02</b> Gear classification</span>
+          </div>
+        </div>
+        <aside class="intro-aside">
+          <div class="signal-card">
+            <div class="signal-head"><span>LIVE INFERENCE</span><span class="signal-line"></span></div>
+            <div class="signal-value">SAR <strong id="heroPrice">--</strong></div>
+            <p>Run a prediction to populate the local result card.</p>
+            <div class="signal-footer"><span>SVR / Random Forest</span><span>v1.0</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">INPUT PROFILE / 02</p><h2 id="workspace-title">Describe the car</h2></div>
+          <button class="text-button" type="button" id="demoButton">Load sample</button>
+        </div>
+
+        <form id="carForm" class="form-grid">
+          <label>Make <span>Brand</span><input name="Make" value="Toyota" required></label>
+          <label>Type <span>Model</span><input name="Type" value="Camry" required></label>
+          <label>Year <span>Manufacturing year</span><input name="Year" type="number" min="1950" max="2026" value="2018" required></label>
+          <label>Engine size <span>Litres</span><input name="Engine_Size" type="number" min="0" step="0.1" value="2.5"></label>
+          <label>Mileage <span>Kilometres</span><input name="Mileage" type="number" min="0" step="1000" value="90000"></label>
+          <label>Origin <span>Market</span><select name="Origin"><option>Saudi</option><option>Gulf Arabic</option><option>Other</option></select></label>
+          <label>Color <span>Exterior</span><select name="Color"><option>White</option><option>Black</option><option>Silver</option><option>Grey</option><option>Red</option><option>Other</option></select></label>
+          <label>Options <span>Trim level</span><select name="Options"><option>Standard</option><option>Semi Full</option><option>Full</option></select></label>
+          <label>Fuel type <span>Powertrain</span><select name="Fuel_Type"><option>Gas</option><option>Diesel</option><option>Hybrid</option></select></label>
+          <label>Gear type <span>Transmission</span><select name="Gear_Type"><option>Automatic</option><option>Manual</option></select></label>
+          <label>Region <span>Seller location</span><select name="Region"><option>Riyadh</option><option>Jeddah</option><option>Dammam</option><option>Mecca</option><option>Medina</option><option>Other</option></select></label>
+          <div class="form-actions">
+            <button class="primary-button" type="submit"><span>Run both models</span><span aria-hidden="true">↗</span></button>
+            <p>Inputs are sent to this localhost only.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title">
+        <div class="section-heading results-heading"><div><p class="eyebrow">OUTPUT / 03</p><h2 id="results-title">Prediction report</h2></div><span id="resultTime">Waiting for input</span></div>
+        <div class="results-grid">
+          <article class="result-card price-card" id="priceCard">
+            <div class="card-top"><span class="result-label">ESTIMATED PRICE</span><span class="result-badge">REGRESSION</span></div>
+            <div class="result-main"><span id="priceResult">--</span> <small>SAR</small></div>
+            <p id="priceMessage">Your estimated market price will appear here.</p>
+            <div class="result-rule"></div><div class="result-meta"><span>Model</span><strong>SVR</strong></div>
+          </article>
+          <article class="result-card gear-card" id="gearCard">
+            <div class="card-top"><span class="result-label">PREDICTED GEAR</span><span class="result-badge">CLASSIFICATION</span></div>
+            <div class="result-main" id="gearResult">--</div>
+            <p id="gearMessage">The classifier confidence will appear here.</p>
+            <div class="confidence-track"><span id="confidenceFill"></span></div><div class="result-meta"><span>Confidence</span><strong id="confidenceResult">--</strong></div>
+          </article>
+        </div>
+        <div class="error-box" id="errorBox" role="alert" hidden></div>
+      </section>
+    </main>
+    <footer><span>AI 305 project</span><span>Built for local inference</span><a href="/api/health">API health</a></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

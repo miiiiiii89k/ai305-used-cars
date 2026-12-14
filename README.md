@@ -21,3 +21,6 @@ Download `turkibintalib/saudi-arabia-used-cars-dataset` from Kaggle and put
     docker run -d -p 8000:8000 --name car-api car-api
     python test_api.py
     docker logs car-api
+
+Open `http://localhost:8000/` for the local web interface. The API health check is
+available at `http://localhost:8000/api/health`.
